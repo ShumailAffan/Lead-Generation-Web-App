@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "place_id": "abc",
+    "name": "Alpha",
+    "address": "",
+    "phone": "",
+    "website": "",
+    "email": "",
+    "rating": null,
+    "rating_count": null,
+    "category": "",
+    "search_query": "",
+    "status": "New",
+    "notes": "",
+    "ai_message": "",
+    "created_at": "2026-06-24T11:37:18.833Z",
+    "updated_at": "2026-06-24T11:37:18.835Z"
+  }
+]

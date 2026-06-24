@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "place_id": "abc",
+    "name": "Alpha",
+    "address": "",
+    "phone": "",
+    "website": "",
+    "email": "",
+    "rating": null,
+    "rating_count": null,
+    "category": "",
+    "search_query": "",
+    "status": "New",
+    "notes": "",
+    "ai_message": "",
+    "created_at": "2026-06-24T11:10:45.985Z",
+    "updated_at": "2026-06-24T11:10:45.986Z"
+  },
+  {
+    "id": 2,
+    "place_id": "abc",
+    "name": "Duplicate",
+    "address": "",
+    "phone": "",
+    "website": "",
+    "email": "",
+    "rating": null,
+    "rating_count": null,
+    "category": "",
+    "search_query": "",
+    "status": "Contacted",
+    "notes": "x",
+    "ai_message": "",
+    "created_at": "2026-06-24T11:10:45.986Z",
+    "updated_at": "2026-06-24T11:10:45.986Z"
+  }
+]

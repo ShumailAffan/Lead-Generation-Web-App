@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lead Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ===== Top bar ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◐</span>
+      <span class="brand-name">Lead<span class="brand-accent">board</span></span>
+    </div>
+    <div class="topbar-stats" id="topbarStats">
+      <div class="stat"><span class="stat-num" id="statTotal">0</span><span class="stat-label">total</span></div>
+      <div class="stat"><span class="stat-num" id="statNew">0</span><span class="stat-label">new</span></div>
+      <div class="stat"><span class="stat-num" id="statContacted">0</span><span class="stat-label">contacted</span></div>
+      <div class="stat"><span class="stat-num" id="statWon">0</span><span class="stat-label">won</span></div>
+    </div>
+    <a class="export-btn" href="/api/leads/export/csv" download>Export CSV ↓</a>
+  </header>
+
+  <!-- ===== Search panel ===== -->
+  <section class="search-panel">
+    <form id="searchForm" class="search-form">
+      <div class="field field-grow">
+        <label for="query">Search Google Maps for businesses</label>
+        <input id="query" name="query" type="text" placeholder='e.g. "dentists in Lahore" or "coffee shops near DHA Phase 5"' required />
+      </div>
+      <div class="field field-narrow">
+        <label for="maxResults">Results</label>
+        <select id="maxResults" name="maxResults">
+          <option value="5">5</option>
+          <option value="10">10</option>
+          <option value="20" selected>20</option>
+        </select>
+      </div>
+      <div class="field field-checkbox">
+        <label class="checkbox-label">
+          <input type="checkbox" id="enrichEmails" name="enrichEmails" />
+          <span>Find emails from their websites <em>(slower)</em></span>
+        </label>
+      </div>
+      <button type="submit" class="btn-primary" id="searchBtn">
+        <span class="btn-text">Search</span>
+        <span class="btn-spinner" hidden></span>
+      </button>
+    </form>
+    <p class="search-status" id="searchStatus" aria-live="polite"></p>
+  </section>
+
+  <!-- ===== Filter bar ===== -->
+  <section class="filter-bar">
+    <div class="filter-group" id="statusFilters">
+      <button class="filter-chip active" data-status="All">All</button>
+      <button class="filter-chip" data-status="New">New</button>
+      <button class="filter-chip" data-status="Contacted">Contacted</button>
+      <button class="filter-chip" data-status="Interested">Interested</button>
+      <button class="filter-chip" data-status="Won">Won</button>
+      <button class="filter-chip" data-status="Lost">Lost</button>
+    </div>
+    <input type="search" id="tableSearch" class="table-search" placeholder="Filter by name, address, category…" />
+  </section>
+
+  <!-- ===== Leads table ===== -->
+  <section class="table-wrap">
+    <table class="leads-table">
+      <thead>
+        <tr>
+          <th>Business</th>
+          <th>Category</th>
+          <th>Rating</th>
+          <th>Contact</th>
+          <th>Status</th>
+          <th>Notes</th>
+          <th>AI Outreach</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="leadsBody">
+        <!-- rows injected by app.js -->
+      </tbody>
+    </table>
+    <div class="empty-state" id="emptyState" hidden>
+      <p class="empty-headline">No leads yet</p>
+      <p class="empty-sub">Run a search above — e.g. "bakeries in Lahore" — to pull real businesses from Google Maps.</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===== AI message modal ===== -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalLeadName">Draft outreach</h3>
+      <button class="modal-close" id="modalClose">×</button>
+    </div>
+    <div class="modal-body">
+      <label for="yourBusiness">Your business / name</label>
+      <input id="yourBusiness" type="text" placeholder="e.g. Horizon Web Studio" />
+      <label for="offer">What you're offering them</label>
+      <input id="offer" type="text" placeholder="e.g. a faster, mobile-friendly website" />
+      <button class="btn-primary" id="generateBtn">Generate message</button>
+      <div class="ai-output" id="aiOutput" hidden>
+        <textarea id="aiOutputText" rows="6"></textarea>
+        <button class="btn-secondary" id="copyBtn">Copy to clipboard</button>
+      </div>
+      <p class="modal-error" id="modalError" hidden></p>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
